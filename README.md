@@ -16,6 +16,7 @@ Web SDK examples:
 - [Custom Player](https://realsprint.github.io/vindral-examples/custom-player/)
 - [Cast Standalone](https://realsprint.github.io/vindral-examples/cast-standalone/)
 - [Statistics Monitor](https://realsprint.github.io/vindral-examples/statistics-monitor/)
+- [React](https://realsprint.github.io/vindral-examples/react/)
 
 ## Vanilla JS Web SDK
 
@@ -37,9 +38,15 @@ WebRTC Ingest SDK examples:
 - [Embed](https://realsprint.github.io/vindral-examples/webrtc-ingest-embed/)
 - [Screen sharing](https://realsprint.github.io/vindral-examples/webrtc-ingest-screen-sharing/)
 
+## Vindral Publisher
+
+Publisher examples:
+
+- [Select Sources](https://realsprint.github.io/vindral-examples/publisher-sources/)
+
 ## Requirements
 
-Latest stable nodejs and NPM version.
+Node.js 22.18+ or 24.11+ (the version in `.nvmrc` is the one we test with) and npm.
 
 ## Getting started
 
@@ -52,6 +59,14 @@ Run
 `npm run start`
 
 Which will open the page in the browser at port 8080 or another free port.
+
+## Formatting
+
+The code is formatted with [Prettier](https://prettier.io/). Run `npm run format` before opening a pull request; `npm run format:check` reports files that need formatting.
+
+## License
+
+The example code is licensed under [MIT No Attribution (MIT-0)](LICENSE): copy it into your own projects freely, no attribution required. The Vindral SDKs it uses are covered by their own terms.
 
 ## More reading
 

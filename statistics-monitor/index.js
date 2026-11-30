@@ -65,7 +65,7 @@ const elements = {
   audioBitrate: document.querySelector("#audio-bitrate-value"),
   videoResolution: document.querySelector("#video-resolution-value"),
   videoCodec: document.querySelector("#video-codec-value"),
-  audioCodec: document.querySelector("#audio-codec-value")
+  audioCodec: document.querySelector("#audio-codec-value"),
 }
 
 button.style.display = "none"
@@ -83,7 +83,7 @@ let previousStats = {}
 const qualityDashboard = {
   connectionHealth: document.querySelector("#connection-health"),
   playbackHealth: document.querySelector("#playback-health"),
-  bufferHealth: document.querySelector("#buffer-health")
+  bufferHealth: document.querySelector("#buffer-health"),
 }
 
 // Buffer control elements
@@ -91,7 +91,7 @@ const bufferControls = {
   currentBufferTime: document.querySelector("#current-buffer-time"),
   decreaseBtn: document.querySelector("#decrease-buffer"),
   increaseBtn: document.querySelector("#increase-buffer"),
-  graph: document.querySelector("#buffer-graph")
+  graph: document.querySelector("#buffer-graph"),
 }
 
 // Buffer control state
@@ -120,20 +120,20 @@ function formatTime(ms) {
 }
 
 function formatRTT(rtt) {
-  if (!rtt || typeof rtt !== 'object' || !rtt.average) return "N/A"
+  if (!rtt || typeof rtt !== "object" || !rtt.average) return "N/A"
   const avg = rtt.average.toFixed(1)
-  const min = rtt.min?.toFixed(1) || 'N/A'
-  const max = rtt.max?.toFixed(1) || 'N/A'
+  const min = rtt.min?.toFixed(1) || "N/A"
+  const max = rtt.max?.toFixed(1) || "N/A"
   return `${avg}ms (${min}-${max})`
 }
 
 function formatDecodeTime(decodeTime) {
-  if (!decodeTime || typeof decodeTime !== 'object' || !decodeTime.average) return "N/A"
+  if (!decodeTime || typeof decodeTime !== "object" || !decodeTime.average) return "N/A"
   return `${decodeTime.average.toFixed(1)}ms`
 }
 
 function formatEdgeUrl(url) {
-  if (!url || typeof url !== 'string') return "N/A"
+  if (!url || typeof url !== "string") return "N/A"
   try {
     const urlObj = new URL(url)
     return urlObj.hostname
@@ -152,9 +152,9 @@ function updateElement(element, value, formatter = null) {
     formattedValue = formatter(value)
   } else if (value === null || value === undefined) {
     formattedValue = "N/A"
-  } else if (typeof value === 'string') {
+  } else if (typeof value === "string") {
     formattedValue = value || "N/A"
-  } else if (typeof value === 'number') {
+  } else if (typeof value === "number") {
     formattedValue = isFinite(value) ? value.toString() : "N/A"
   } else {
     formattedValue = value?.toString() || "N/A"
@@ -199,7 +199,7 @@ function updateStatistics() {
     updateElement(elements.lastBufferEvent, instance.lastBufferEvent)
 
     const bufferFullness = instance.bufferFullness
-    if (typeof bufferFullness === 'number' && isFinite(bufferFullness)) {
+    if (typeof bufferFullness === "number" && isFinite(bufferFullness)) {
       updateElement(elements.bufferFullness, `${(bufferFullness * 100).toFixed()}%`)
     } else {
       updateElement(elements.bufferFullness, "N/A")
@@ -210,7 +210,10 @@ function updateStatistics() {
     updateElement(elements.timeSpentBuffering, formatTime(timeSpentBuffering))
     updateElement(elements.timeSpentPlaying, formatTime(timeActive - timeSpentBuffering))
     updateElement(elements.renditionLevelChanges, stats.renditionLevelChangeCount?.toString())
-    updateElement(elements.timeToFirstFrame, stats.timeToFirstFrame ? `${stats.timeToFirstFrame.toFixed(2)}ms` : "Loading...")
+    updateElement(
+      elements.timeToFirstFrame,
+      stats.timeToFirstFrame ? `${stats.timeToFirstFrame.toFixed(2)}ms` : "Loading...",
+    )
 
     // Sync Statistics (like QoS Sync component)
     updateElement(elements.seekTime, `${(stats.seekTime ?? 0).toFixed(2)}ms`)
@@ -237,9 +240,18 @@ function updateStatistics() {
     // Time Statistics (like QoS Time component)
     updateElement(elements.serverEdgeTime, formatTimestamp(instance.serverEdgeTime))
     updateElement(elements.channelCurrentTime, formatTimestamp(instance.channelCurrentTime))
-    updateElement(elements.playbackWallclockTime, instance.playbackWallclockTime ? new Date(instance.playbackWallclockTime).toUTCString() : "Loading...")
-    updateElement(elements.serverWallclockTime, instance.serverWallclockTime ? new Date(instance.serverWallclockTime).toUTCString() : "Loading...")
-    updateElement(elements.playbackLatency, instance.playbackLatency ? `${instance.playbackLatency.toFixed(2)}ms` : "Loading...")
+    updateElement(
+      elements.playbackWallclockTime,
+      instance.playbackWallclockTime ? new Date(instance.playbackWallclockTime).toUTCString() : "Loading...",
+    )
+    updateElement(
+      elements.serverWallclockTime,
+      instance.serverWallclockTime ? new Date(instance.serverWallclockTime).toUTCString() : "Loading...",
+    )
+    updateElement(
+      elements.playbackLatency,
+      instance.playbackLatency ? `${instance.playbackLatency.toFixed(2)}ms` : "Loading...",
+    )
     updateElement(elements.uptime, formatTime(instance.uptime))
 
     // Session Statistics (like QoS Session component)
@@ -251,7 +263,10 @@ function updateStatistics() {
 
     // Navigator Estimations (like QoS NavigatorEstimations component)
     updateElement(elements.navigatorRtt, stats.navigatorRtt ? `${stats.navigatorRtt.toFixed(2)}ms` : "N/A")
-    updateElement(elements.navigatorDownlink, stats.navigatorDownlink ? formatBitRate(stats.navigatorDownlink * 1000 * 1000) : "N/A")
+    updateElement(
+      elements.navigatorDownlink,
+      stats.navigatorDownlink ? formatBitRate(stats.navigatorDownlink * 1000 * 1000) : "N/A",
+    )
     updateElement(elements.navigatorConnectionType, stats.navigatorConnectionType || "N/A")
     updateElement(elements.navigatorEffectiveType, stats.navigatorEffectiveType || "N/A")
     updateElement(elements.navigatorSaveData, stats.navigatorSaveData ? "Enabled" : "Disabled")
@@ -279,19 +294,28 @@ function updateStatistics() {
     updateElement(elements.videoDecodeRate, stats.videoDecodeRate ? stats.videoDecodeRate.toFixed(1) : "N/A")
 
     if (stats.videoDecodeTime) {
-      updateElement(elements.videoDecodeTime, `${stats.videoDecodeTime.average.toFixed(1)} (${stats.videoDecodeTime.min.toFixed(1)}/${stats.videoDecodeTime.max.toFixed(1)}) ms`)
+      updateElement(
+        elements.videoDecodeTime,
+        `${stats.videoDecodeTime.average.toFixed(1)} (${stats.videoDecodeTime.min.toFixed(1)}/${stats.videoDecodeTime.max.toFixed(1)}) ms`,
+      )
     } else {
       updateElement(elements.videoDecodeTime, "N/A")
     }
 
     if (stats.videoTransportTime) {
-      updateElement(elements.videoTransportTime, `${stats.videoTransportTime.average.toFixed(1)} (${stats.videoTransportTime.min.toFixed(1)}/${stats.videoTransportTime.max.toFixed(1)}) ms`)
+      updateElement(
+        elements.videoTransportTime,
+        `${stats.videoTransportTime.average.toFixed(1)} (${stats.videoTransportTime.min.toFixed(1)}/${stats.videoTransportTime.max.toFixed(1)}) ms`,
+      )
     } else {
       updateElement(elements.videoTransportTime, "N/A")
     }
 
     if (stats.audioDecodeTime) {
-      updateElement(elements.audioDecodeTime, `${stats.audioDecodeTime.average.toFixed(1)} (${stats.audioDecodeTime.min.toFixed(1)}/${stats.audioDecodeTime.max.toFixed(1)}) ms`)
+      updateElement(
+        elements.audioDecodeTime,
+        `${stats.audioDecodeTime.average.toFixed(1)} (${stats.audioDecodeTime.min.toFixed(1)}/${stats.audioDecodeTime.max.toFixed(1)}) ms`,
+      )
     } else {
       updateElement(elements.audioDecodeTime, "N/A")
     }
@@ -329,12 +353,11 @@ function updateStatistics() {
       console.log("Statistics updated:", { playbackState: instance.playbackState, bufferFullness, timeActive })
       window._lastStatsLog = Date.now()
     }
-
   } catch (error) {
     console.error("Error updating statistics:", error)
     console.error(error.stack)
   }
-}// Animation frame loop for real-time updates
+} // Animation frame loop for real-time updates
 let rafId
 function animate() {
   updateStatistics()
@@ -435,14 +458,14 @@ bufferControls.increaseBtn.addEventListener("click", () => {
 // Buffer visualization - shows audio and video buffer ranges like QoS app
 function drawBufferGraph() {
   const canvas = bufferControls.graph
-  const ctx = canvas.getContext('2d')
+  const ctx = canvas.getContext("2d")
   if (!ctx) return
 
   const width = canvas.width
   const height = canvas.height
 
   // Clear canvas
-  ctx.fillStyle = '#343a40'
+  ctx.fillStyle = "#343a40"
   ctx.fillRect(0, 0, width, height)
 
   if (!instance) return
@@ -454,7 +477,7 @@ function drawBufferGraph() {
 
   // Time window configuration (like QoS app: 3s history, 3s future)
   const historyWindow = 3000 // 3 seconds in milliseconds
-  const futureWindow = 3000   // 3 seconds in milliseconds
+  const futureWindow = 3000 // 3 seconds in milliseconds
   const totalWindow = historyWindow + futureWindow
   const windowStart = currentTime - historyWindow
   const windowEnd = currentTime + futureWindow
@@ -469,11 +492,11 @@ function drawBufferGraph() {
   // Helper function to draw a single buffer bar
   function drawBuffer(x, y, w, h, ranges, label, color) {
     // Draw background with grid lines
-    ctx.fillStyle = '#495057'
+    ctx.fillStyle = "#495057"
     ctx.fillRect(x, y, w, h)
 
     // Draw time grid lines (every 500ms)
-    ctx.strokeStyle = '#6c757d'
+    ctx.strokeStyle = "#6c757d"
     ctx.lineWidth = 1
     for (let time = Math.ceil(windowStart / 500) * 500; time <= windowEnd; time += 500) {
       const gridX = x + ((time - windowStart) / totalWindow) * w
@@ -487,7 +510,7 @@ function drawBufferGraph() {
 
     // Draw buffered ranges
     ctx.fillStyle = color
-    ranges.forEach(range => {
+    ranges.forEach((range) => {
       const startTime = Math.max(range.start || 0, windowStart)
       const endTime = Math.min(range.end || 0, windowEnd)
 
@@ -502,7 +525,7 @@ function drawBufferGraph() {
 
     // Draw playhead (current time) - always in the center
     const playheadX = x + (historyWindow / totalWindow) * w
-    ctx.strokeStyle = '#ff0000'
+    ctx.strokeStyle = "#ff0000"
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.moveTo(playheadX, y)
@@ -510,27 +533,27 @@ function drawBufferGraph() {
     ctx.stroke()
 
     // Draw border
-    ctx.strokeStyle = '#6c757d'
+    ctx.strokeStyle = "#6c757d"
     ctx.lineWidth = 1
     ctx.strokeRect(x, y, w, h)
 
     // Draw label
-    ctx.fillStyle = '#f8f9fa'
-    ctx.font = '12px monospace'
-    ctx.textAlign = 'left'
-    ctx.fillText(label, 5, y + h/2 + 4)
+    ctx.fillStyle = "#f8f9fa"
+    ctx.font = "12px monospace"
+    ctx.textAlign = "left"
+    ctx.fillText(label, 5, y + h / 2 + 4)
   }
 
   // Draw video buffer
-  drawBuffer(barX, barY1, barWidth, barHeight, videoRanges, 'Video', '#17a2b8')
+  drawBuffer(barX, barY1, barWidth, barHeight, videoRanges, "Video", "#17a2b8")
 
   // Draw audio buffer
-  drawBuffer(barX, barY2, barWidth, barHeight, audioRanges, 'Audio', '#6f42c1')
+  drawBuffer(barX, barY2, barWidth, barHeight, audioRanges, "Audio", "#6f42c1")
 
   // Draw time scale labels
-  ctx.fillStyle = '#adb5bd'
-  ctx.font = '10px monospace'
-  ctx.textAlign = 'center'
+  ctx.fillStyle = "#adb5bd"
+  ctx.font = "10px monospace"
+  ctx.textAlign = "center"
 
   // Draw labels for -3s, -2s, -1s, 0s, +1s, +2s, +3s
   for (let i = -3; i <= 3; i++) {
@@ -539,10 +562,10 @@ function drawBufferGraph() {
   }
 
   // Draw legend
-  ctx.font = '10px monospace'
-  ctx.textAlign = 'left'
-  ctx.fillStyle = '#adb5bd'
-  ctx.fillText('Red: Playhead | Colored bars: Buffered data', barX, 12)
+  ctx.font = "10px monospace"
+  ctx.textAlign = "left"
+  ctx.fillStyle = "#adb5bd"
+  ctx.fillText("Red: Playhead | Colored bars: Buffered data", barX, 12)
 }
 
 function updateBufferVisualization() {
@@ -555,53 +578,53 @@ function updateQualityDashboard(stats) {
   if (!qualityDashboard.connectionHealth) return
 
   // Connection Health Assessment
-  let connectionStatus = 'good'
-  let connectionText = 'Good'
+  let connectionStatus = "good"
+  let connectionText = "Good"
 
   const rtt = stats.rtt?.average || stats.rtt?.last
   const bandwidth = stats.estimatedBandwidth
 
-  if (!rtt || !bandwidth || instance.connectionState !== 'connected') {
-    connectionStatus = 'error'
-    connectionText = 'Disconnected'
+  if (!rtt || !bandwidth || instance.connectionState !== "connected") {
+    connectionStatus = "error"
+    connectionText = "Disconnected"
   } else if (rtt > 200 || bandwidth < 1000000) {
-    connectionStatus = 'error'
-    connectionText = 'Poor'
+    connectionStatus = "error"
+    connectionText = "Poor"
   } else if (rtt > 100 || bandwidth < 5000000) {
-    connectionStatus = 'warning'
-    connectionText = 'Fair'
+    connectionStatus = "warning"
+    connectionText = "Fair"
   }
 
   // Playback Health Assessment
-  let playbackStatus = 'good'
-  let playbackText = 'Stable'
+  let playbackStatus = "good"
+  let playbackText = "Stable"
 
   const droppedFrames = stats.droppedVideoFrames || stats.rendererDroppedFrameCount || 0
   const playbackState = instance.playbackState
 
-  if (playbackState === 'error' || playbackState === 'ended') {
-    playbackStatus = 'error'
-    playbackText = 'Error'
-  } else if (playbackState === 'buffering' || instance.lastBufferEvent === 'buffering') {
-    playbackStatus = 'warning'
-    playbackText = 'Buffering'
+  if (playbackState === "error" || playbackState === "ended") {
+    playbackStatus = "error"
+    playbackText = "Error"
+  } else if (playbackState === "buffering" || instance.lastBufferEvent === "buffering") {
+    playbackStatus = "warning"
+    playbackText = "Buffering"
   } else if (droppedFrames > 10) {
-    playbackStatus = 'warning'
-    playbackText = 'Drops'
+    playbackStatus = "warning"
+    playbackText = "Drops"
   }
 
   // Buffer Health Assessment
-  let bufferStatus = 'good'
-  let bufferText = 'Healthy'
+  let bufferStatus = "good"
+  let bufferText = "Healthy"
 
   const bufferFullness = instance.bufferFullness || 0
 
   if (bufferFullness < 0.3) {
-    bufferStatus = 'warning'
-    bufferText = 'Low'
+    bufferStatus = "warning"
+    bufferText = "Low"
   } else if (bufferFullness < 0.1) {
-    bufferStatus = 'error'
-    bufferText = 'Critical'
+    bufferStatus = "error"
+    bufferText = "Critical"
   }
 
   // Update DOM elements
@@ -613,8 +636,8 @@ function updateQualityDashboard(stats) {
 function updateQualityIndicator(element, status, text) {
   if (!element) return
 
-  const dot = element.querySelector('.indicator-dot')
-  const value = element.querySelector('.indicator-value')
+  const dot = element.querySelector(".indicator-dot")
+  const value = element.querySelector(".indicator-value")
 
   if (dot) {
     dot.className = `indicator-dot ${status}`
@@ -643,7 +666,7 @@ function resizeCanvas() {
 }
 
 // Resize canvas on window resize
-window.addEventListener('resize', resizeCanvas)
+window.addEventListener("resize", resizeCanvas)
 
 // Initial setup
 setTimeout(() => {
@@ -653,25 +676,25 @@ setTimeout(() => {
 }, 100)
 
 // Keyboard shortcuts
-document.addEventListener('keydown', (e) => {
+document.addEventListener("keydown", (e) => {
   // Only handle shortcuts when not in an input field
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return
 
   switch (e.key) {
-    case ' ': // Spacebar to play/pause
+    case " ": // Spacebar to play/pause
       e.preventDefault()
-      if (instance.playbackState === 'playing') {
+      if (instance.playbackState === "playing") {
         instance.pause()
       } else {
         instance.play()
       }
       break
-    case '-': // Decrease buffer time
+    case "-": // Decrease buffer time
       e.preventDefault()
       updateBufferTime(bufferTimeTarget - 250)
       break
-    case '+':
-    case '=': // Increase buffer time
+    case "+":
+    case "=": // Increase buffer time
       e.preventDefault()
       updateBufferTime(bufferTimeTarget + 250)
       break

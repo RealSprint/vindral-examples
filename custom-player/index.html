@@ -1,27 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../favicon.ico" />
     <title>Basic | Vindral Examples</title>
     <!-- CSS Reset -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css" />
 
     <!-- Milligram CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.css" />
 
     <!-- Example CSS -->
-    <link
-      rel="stylesheet"
-      href="./index.css"
-    />
+    <link rel="stylesheet" href="./index.css" />
   </head>
   <body>
     <main class="wrapper">
@@ -33,15 +25,17 @@
       <section class="container">
         <h1>Custom Player Example</h1>
         <p>
-          Here you can see a more advanced implementation of Vindral with a custom player interface using our web components.
-          In general we recommend using our <a href="../player/">Web Player</a> or the <a href="../embed-responsive">Embedded Player</a>.
+          Here you can see a more advanced implementation of Vindral with a custom player interface using our web
+          components. In general we recommend using our <a href="../player/">Web Player</a> or the
+          <a href="../embed-responsive">Embedded Player</a>.
         </p>
 
         <vindral-controller
           url="https://lb.cdn.vindral.com"
           channel-id="vindral_demo2_ci_dbd1ca98-4e05-4a36-8215-0e8bca295ed2"
           channel-group-id="vindral_demo_pk_932730be-db0c-46a0-a592-cfce7bdc5a43"
-          min-buffer-time="1000">
+          min-buffer-time="1000"
+        >
           <vindral-control-bar slot="top-bar">
             <vindral-rendition-levels-menu list-position="bottom"></vindral-rendition-levels-menu>
             <vindral-cast-button slot="right"></vindral-cast-button>
@@ -62,14 +56,21 @@
           <vindral-cast-overlay slot="overlay"></vindral-cast-overlay>
           <vindral-buffering-overlay slot="overlay"></vindral-buffering-overlay>
         </vindral-controller>
-
       </section>
 
-      <section class="container" style="margin-top: 50px;">
+      <section class="container" style="margin-top: 50px">
         <ul>
-          <li><a target="_blank" href="https://github.com/RealSprint/vindral-examples/tree/main/custom-player">Example source code</a></li>
+          <li>
+            <a target="_blank" href="https://github.com/RealSprint/vindral-examples/tree/main/custom-player"
+              >Example source code</a
+            >
+          </li>
           <li><a target="_blank" href="https://docs.vindral.com/playout/websdk/">Web SDK Documentation</a></li>
-          <li><a target="_blank" href=https://docs.vindral.com/playout/websdk/vindral-player/#vindral-controller>Vindral Player Documentation</a></li>
+          <li>
+            <a target="_blank" href="https://docs.vindral.com/playout/websdk/vindral-player/#vindral-controller"
+              >Vindral Player Documentation</a
+            >
+          </li>
         </ul>
       </section>
     </main>

@@ -106,9 +106,17 @@ const startPublishing = async () => {
     publisherState.textContent = `${publisher.state} | ${state}`
   })
 
+  // Non-fatal errors (a failed connect attempt or a dropped connection) are retried automatically
+  // and don't end the broadcast. Only a fatal error, such as "unauthorized" or
+  // "connection_exhausted", means publishing has stopped.
   publisher.on("error", (error) => {
-    console.error("Publisher error:", error)
-    publisherState.textContent = `error: ${error.code}`
+    if (error.isFatal) {
+      console.error("Publisher error:", error)
+      publisherState.textContent = `error: ${error.code}`
+    } else {
+      console.warn("Connection problem, retrying:", error.message)
+      publisherState.textContent = `${publisher.state} | retrying (${error.code})`
+    }
   })
 
   const videoTrack = mediaStream.getVideoTracks()[0]

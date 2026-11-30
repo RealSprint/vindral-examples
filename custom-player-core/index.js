@@ -22,11 +22,11 @@ let currentChannelIndex = 0
 button.style.display = "none"
 
 function setPlaying() {
-  vindralArea.classList.remove('buffering')
+  vindralArea.classList.remove("buffering")
 }
 
 function setBuffering() {
-  vindralArea.classList.add('buffering')
+  vindralArea.classList.add("buffering")
 }
 
 function start() {
