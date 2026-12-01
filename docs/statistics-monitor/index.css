@@ -51,9 +51,15 @@
   transition: background-color 0.3s ease;
 }
 
-.indicator-dot.good { background-color: #28a745; }
-.indicator-dot.warning { background-color: #ffc107; }
-.indicator-dot.error { background-color: #dc3545; }
+.indicator-dot.good {
+  background-color: #28a745;
+}
+.indicator-dot.warning {
+  background-color: #ffc107;
+}
+.indicator-dot.error {
+  background-color: #dc3545;
+}
 
 .indicator-label {
   font-size: 0.9rem;
@@ -212,7 +218,7 @@
   font-size: 1.1rem;
   color: #ffffff;
   font-weight: 600;
-  font-family: 'Courier New', monospace;
+  font-family: "Courier New", monospace;
 }
 
 .buffer-buttons {
@@ -317,7 +323,7 @@
   font-weight: 600;
   color: #212529;
   font-size: 0.9rem;
-  font-family: 'Courier New', monospace;
+  font-family: "Courier New", monospace;
   text-align: right;
   max-width: 50%;
   word-break: break-all;
@@ -397,11 +403,17 @@
     text-align: left;
     max-width: 100%;
   }
-}/* Animation for value changes */
+} /* Animation for value changes */
 @keyframes value-flash {
-  0% { background-color: transparent; }
-  50% { background-color: rgba(155, 77, 202, 0.2); }
-  100% { background-color: transparent; }
+  0% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: rgba(155, 77, 202, 0.2);
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 .stat-value.updated {
@@ -420,8 +432,18 @@
 }
 
 @keyframes loading-dots {
-  0%, 20% { content: ""; }
-  40% { content: "."; }
-  60% { content: ".."; }
-  80%, 100% { content: "..."; }
+  0%,
+  20% {
+    content: "";
+  }
+  40% {
+    content: ".";
+  }
+  60% {
+    content: "..";
+  }
+  80%,
+  100% {
+    content: "...";
+  }
 }

@@ -1,27 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../favicon.ico" />
     <title>Statistics Monitor | Vindral Examples</title>
     <!-- CSS Reset -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css" />
 
     <!-- Milligram CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.css" />
 
     <!-- Example CSS -->
-    <link
-      rel="stylesheet"
-      href="./index.css"
-    />
+    <link rel="stylesheet" href="./index.css" />
   </head>
   <body>
     <main class="wrapper">
@@ -32,7 +24,14 @@
       </nav>
       <section class="container">
         <h1>Statistics Monitor Example</h1>
-        <p>This example demonstrates how to use the <code>getStatistics()</code> function on the Vindral Live instance to monitor streaming quality metrics in real-time, similar to our quality of service client (<a target="_blank" href="https://qos.vindral.com/?core.channelId=vindral_demo1_ci_099ee1fa-80f3-455e-aa23-3d184e93e04f&core.channelGroupId=vindral_demo_pk_932730be-db0c-46a0-a592-cfce7bdc5a43">qos.vindral.com</a>).</p>
+        <p>
+          This example demonstrates how to use the <code>getStatistics()</code> function on the Vindral Live instance to
+          monitor streaming quality metrics in real-time, similar to our quality of service client (<a
+            target="_blank"
+            href="https://qos.vindral.com/?core.channelId=vindral_demo1_ci_099ee1fa-80f3-455e-aa23-3d184e93e04f&core.channelGroupId=vindral_demo_pk_932730be-db0c-46a0-a592-cfce7bdc5a43"
+            >qos.vindral.com</a
+          >).
+        </p>
 
         <!-- Quality Overview Dashboard -->
         <div id="quality-dashboard" class="quality-dashboard">
@@ -61,7 +60,9 @@
             <div id="vindral-area">
               <div id="activate-audio-button">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                  <path
+                    d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+                  />
                 </svg>
                 <span>Click to Unmute</span>
               </div>
@@ -86,7 +87,7 @@
             </div>
 
             <!-- Sync Statistics -->
-            <div class="stats-card" style="margin-top: 20px;">
+            <div class="stats-card" style="margin-top: 20px">
               <h3>Sync</h3>
               <div class="stats-content">
                 <div class="stat-row">
@@ -112,7 +113,6 @@
           <!-- Statistics Section -->
           <div class="stats-section">
             <div class="stats-grid">
-
               <!-- Playback Statistics -->
               <div class="stats-card">
                 <h3>Playback</h3>
@@ -325,13 +325,18 @@
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
         </div>
-      </div>
       </section>
 
-      <section class="container" style="margin-top: 50px;">
+      <section class="container" style="margin-top: 50px">
         <ul>
-          <li><a target="_blank" href="https://github.com/RealSprint/vindral-examples/tree/main/statistics-monitor">Example source code</a></li>
+          <li>
+            <a target="_blank" href="https://github.com/RealSprint/vindral-examples/tree/main/statistics-monitor"
+              >Example source code</a
+            >
+          </li>
           <li><a target="_blank" href="https://docs.vindral.com/playout/websdk/">Web SDK Documentation</a></li>
           <li><a target="_blank" href="https://qos.vindral.com">Quality of Service Client</a></li>
         </ul>

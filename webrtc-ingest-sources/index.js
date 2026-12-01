@@ -6,52 +6,51 @@ const streamState = document.querySelector("#stream-state")
 const startButton = document.querySelector("#submit-button")
 const stopButton = document.querySelector("#stop-button")
 const streamKeyInput = document.querySelector("#streamkey-input")
-const audioInputSelect = document.querySelector('select#audioSource')
-const videoInputSelect = document.querySelector('select#videoSource')
+const audioInputSelect = document.querySelector("select#audioSource")
+const videoInputSelect = document.querySelector("select#videoSource")
 const inputSelectors = [audioInputSelect, videoInputSelect]
 
 let mediaStream
 let webrtcIngest
 
 const updateDeviceList = async () => {
-    const deviceInfos = await navigator.mediaDevices.enumerateDevices()
+  const deviceInfos = await navigator.mediaDevices.enumerateDevices()
 
-    // Handles being called several times to update labels. Preserve values.
-    const values = inputSelectors.map(select => select.value)
-    inputSelectors.forEach(select => {
-      while (select.firstChild) {
-        select.removeChild(select.firstChild)
-      }
-    })
+  // Handles being called several times to update labels. Preserve values.
+  const values = inputSelectors.map((select) => select.value)
+  inputSelectors.forEach((select) => {
+    while (select.firstChild) {
+      select.removeChild(select.firstChild)
+    }
+  })
 
-    deviceInfos.forEach((deviceInfo) => {
-      const option = document.createElement('option')
-      option.value = deviceInfo.deviceId
-      if (deviceInfo.kind === 'audioinput') {
-        option.text = deviceInfo.label || `microphone ${audioInputSelect.length + 1}`
-        audioInputSelect.appendChild(option)
-      } else if (deviceInfo.kind === 'videoinput') {
-        option.text = deviceInfo.label || `camera ${videoInputSelect.length + 1}`
-        videoInputSelect.appendChild(option)
-      } else {
-        console.log('Some other kind of source/device: ', deviceInfo)
-      }
-    })
+  deviceInfos.forEach((deviceInfo) => {
+    const option = document.createElement("option")
+    option.value = deviceInfo.deviceId
+    if (deviceInfo.kind === "audioinput") {
+      option.text = deviceInfo.label || `microphone ${audioInputSelect.length + 1}`
+      audioInputSelect.appendChild(option)
+    } else if (deviceInfo.kind === "videoinput") {
+      option.text = deviceInfo.label || `camera ${videoInputSelect.length + 1}`
+      videoInputSelect.appendChild(option)
+    } else {
+      console.log("Some other kind of source/device: ", deviceInfo)
+    }
+  })
 
-    inputSelectors.forEach((select, selectorIndex) => {
-      if (Array.prototype.slice.call(select.childNodes).some(n => n.value === values[selectorIndex])) {
-        select.value = values[selectorIndex]
-      }
-    })
+  inputSelectors.forEach((select, selectorIndex) => {
+    if (Array.prototype.slice.call(select.childNodes).some((n) => n.value === values[selectorIndex])) {
+      select.value = values[selectorIndex]
+    }
+  })
 }
 
-const getMediaStream = async () =>  {
+const getMediaStream = async () => {
   if (mediaStream) {
-    mediaStream.getTracks().forEach(track => {
+    mediaStream.getTracks().forEach((track) => {
       track.stop()
     })
   }
-
 
   const audioSource = audioInputSelect.value
   const videoSource = videoInputSelect.value
@@ -59,13 +58,13 @@ const getMediaStream = async () =>  {
   // Specify media constraints. Set audio and video source from input selects.
   const mediaConstraints = {
     audio: {
-      deviceId: audioSource ? {exact: audioSource} : undefined,
+      deviceId: audioSource ? { exact: audioSource } : undefined,
       noiseSuppression: false,
       channelCount: 2,
       echoCancellation: false,
     },
     video: {
-      deviceId: videoSource ? {exact: videoSource} : undefined,
+      deviceId: videoSource ? { exact: videoSource } : undefined,
       width: { ideal: 1280 },
       height: { ideal: 720 },
       // More than 30 fps often lowers performance (browser-side) and image quality.
@@ -83,7 +82,7 @@ const getMediaStream = async () =>  {
       localVideo.style.display = "block"
     }
   } catch (error) {
-    console.error(error)    
+    console.error(error)
   }
 }
 
@@ -168,7 +167,7 @@ streamForm.onsubmit = (e) => {
     disableInput()
   }
 }
- 
+
 audioInputSelect.onchange = getMediaStream
 videoInputSelect.onchange = getMediaStream
 MediaDevices.ondevicechange = updateDeviceList

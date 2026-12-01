@@ -1,12 +1,11 @@
-
 video {
-    max-width: 100%;
+  max-width: 100%;
 }
 
 #stream-state {
-    background-color: bisque;
+  background-color: bisque;
 }
 
 .hidden {
-    display: none;
+  display: none;
 }

@@ -1,6 +1,7 @@
-const path = require("path");
-const HtmlWebpackPlugin = require("html-webpack-plugin");
-const CopyPlugin = require("copy-webpack-plugin");
+const fs = require("fs")
+const path = require("path")
+const HtmlWebpackPlugin = require("html-webpack-plugin")
+const CopyPlugin = require("copy-webpack-plugin")
 
 const pages = [
   "basic",
@@ -18,16 +19,27 @@ const pages = [
   "webrtc-ingest-embed",
   "webrtc-ingest-screen-sharing",
   "publisher-sources",
-];
+  "react",
+]
 
-const noBuildPages = [
-  "vanilla-js-umd",
-  "vanilla-js-player-esm",
-];
+const noBuildPages = ["vanilla-js-umd", "vanilla-js-player-esm"]
 
-module.exports = {
+module.exports = (env, argv) => ({
   module: {
     rules: [
+      {
+        test: /\.jsx$/i,
+        exclude: /node_modules/,
+        use: {
+          loader: "babel-loader",
+          options: {
+            presets: [
+              // Babel picks dev mode from NODE_ENV, which webpack doesn't set; follow --mode instead
+              ["@babel/preset-react", { runtime: "automatic", development: argv.mode === "development" }],
+            ],
+          },
+        },
+      },
       {
         test: /\.css$/i,
         use: ["style-loader", "css-loader"],
@@ -37,16 +49,24 @@ module.exports = {
   entry: pages.reduce(
     (acc, page) => ({
       ...acc,
-      [page]: `./${page}/index.js`,
+      // Pages may use index.jsx (e.g. the React example) instead of index.js
+      [page]: fs.existsSync(`./${page}/index.jsx`) ? `./${page}/index.jsx` : `./${page}/index.js`,
     }),
-    {}
+    {},
   ),
   output: {
     path: path.resolve(__dirname, "docs"),
     filename: "[name].[contenthash].bundle.js",
+    // Remove bundles from previous builds so stale hashed files don't pile up in docs/
+    clean: true,
+  },
+  resolve: {
+    extensions: [".js", ".jsx"],
   },
   target: "web",
   plugins: [
+    // Static files (favicon etc.) served from the site root
+    new CopyPlugin({ patterns: [{ from: "public" }] }),
     new HtmlWebpackPlugin({
       filename: "index.html",
       template: "index.html",
@@ -58,7 +78,7 @@ module.exports = {
           filename: `${page}/index.html`,
           template: `${page}/index.html`,
           chunks: [page],
-        })
+        }),
     ),
     ...pages.map(
       (page) =>
@@ -70,7 +90,7 @@ module.exports = {
               noErrorOnMissing: true,
             },
           ],
-        })
+        }),
     ),
     ...noBuildPages.map(
       (page) =>
@@ -80,9 +100,11 @@ module.exports = {
               from: `${page}`,
               to: `${page}`,
               noErrorOnMissing: true,
+              // Published as written: these pages are examples without a build step
+              info: { minimized: true },
             },
           ],
-        })
+        }),
     ),
   ],
-};
+})

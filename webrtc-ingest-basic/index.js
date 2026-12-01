@@ -96,7 +96,7 @@ stopButton.onclick = () => {
   stopButton.classList.add("hidden")
   streamKeyForm.classList.remove("hidden")
   webrtcIngest?.unload()
-  
+
   if (localVideo) {
     localVideo.srcObject = null
   }
@@ -108,7 +108,7 @@ streamKeyForm.onsubmit = (e) => {
   const streamKey = streamKeyInput.value
 
   if (streamKey !== "") {
-    void  startWebrtc(streamKey)
+    void startWebrtc(streamKey)
     streamKeyForm.classList.add("hidden")
     stopButton.classList.remove("hidden")
     streamState.textContent = "initializing..."

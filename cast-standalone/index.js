@@ -13,14 +13,14 @@ const castSender = new CastSender({
   options: vindralOptions,
 })
 playbackState.textContent = "initializing"
-castSender.on("connected", () => playbackState.textContent = "connected")
-castSender.on("resumed", () => playbackState.textContent = "resumed")
-castSender.on("disconnected", () => playbackState.textContent = "disconnected")
-castSender.on("failed", () => playbackState.textContent = "failed")
+castSender.on("connected", () => (playbackState.textContent = "connected"))
+castSender.on("resumed", () => (playbackState.textContent = "resumed"))
+castSender.on("disconnected", () => (playbackState.textContent = "disconnected"))
+castSender.on("failed", () => (playbackState.textContent = "failed"))
 castSender.on("metadata", (meta) => console.log("metadata", meta))
 castSender.on("server wallclock time", (wallclockTime) => console.log("server wallclock time", wallclockTime))
 castSender
-.init()
+  .init()
   .then(() => {
     // either create the cast button, that will trigger the native/browser cast receiver picker dialogue
     const castButton = document.createElement("google-cast-launcher")
